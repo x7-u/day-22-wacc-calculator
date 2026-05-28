@@ -1,0 +1,16 @@
+{
+  "company_name": "Pemberton Foods plc",
+  "ticker": "PFD",
+  "sector": "consumer_staples",
+  "base_currency": "GBP",
+  "risk_free_rate": 0.042,
+  "beta": 0.72,
+  "equity_risk_premium": 0.055,
+  "pre_tax_cost_of_debt": 0.052,
+  "tax_rate": 0.25,
+  "market_value_equity": 2400000000,
+  "market_value_debt": 800000000,
+  "rf_source": "FRED DGS10",
+  "beta_source": "Bloomberg 5y monthly",
+  "erp_source": "Damodaran 2025"
+}

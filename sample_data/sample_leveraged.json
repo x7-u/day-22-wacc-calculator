@@ -1,0 +1,16 @@
+{
+  "company_name": "Britannia Industrial Group Ltd",
+  "ticker": "",
+  "sector": "industrials",
+  "base_currency": "GBP",
+  "risk_free_rate": 0.045,
+  "beta": 1.20,
+  "equity_risk_premium": 0.055,
+  "pre_tax_cost_of_debt": 0.085,
+  "tax_rate": 0.25,
+  "market_value_equity": 600000000,
+  "market_value_debt": 1800000000,
+  "rf_source": "10y gilt yield, March 2026",
+  "beta_source": "Levered industry beta",
+  "erp_source": "Damodaran 2025"
+}

@@ -1,0 +1,16 @@
+{
+  "company_name": "Lumen Cloud Ltd",
+  "ticker": "LMNC",
+  "sector": "technology",
+  "base_currency": "GBP",
+  "risk_free_rate": 0.042,
+  "beta": 1.40,
+  "equity_risk_premium": 0.055,
+  "pre_tax_cost_of_debt": 0.055,
+  "tax_rate": 0.25,
+  "market_value_equity": 1500000000,
+  "market_value_debt": 200000000,
+  "rf_source": "FRED DGS10",
+  "beta_source": "yfinance, 5y monthly",
+  "erp_source": "Damodaran 2025 implied"
+}

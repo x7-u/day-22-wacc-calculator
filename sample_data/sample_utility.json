@@ -1,0 +1,16 @@
+{
+  "company_name": "Albion Water plc",
+  "ticker": "ALBW",
+  "sector": "utilities",
+  "base_currency": "GBP",
+  "risk_free_rate": 0.042,
+  "beta": 0.55,
+  "equity_risk_premium": 0.055,
+  "pre_tax_cost_of_debt": 0.045,
+  "tax_rate": 0.25,
+  "market_value_equity": 3200000000,
+  "market_value_debt": 4800000000,
+  "rf_source": "FRED DGS10",
+  "beta_source": "yfinance, 5y monthly",
+  "erp_source": "Damodaran 2025 implied"
+}

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WACC. Cost-of-capital calculator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="cover">
+  <div class="cover-inner">
+    <span class="crown"><strong>WACC.</strong> COST OF CAPITAL CALCULATOR</span>
+    <span class="pill" id="status-pill">
+      {% if env_key_ok %}DEEPSEEK LIVE{% else %}DETERMINISTIC{% endif %}
+    </span>
+  </div>
+</header>
+
+<div class="shell">
+
+  <section class="title-block">
+    <div class="eyebrow">VALUATION INPUTS  /  COST OF CAPITAL</div>
+    <h1 class="title">WACC<span class="dot">.</span></h1>
+    <p class="subtitle">Build the weighted-average cost of capital step by step. Enter the CAPM components, the cost of debt, and the capital structure in market values; DeepSeek V4 sanity-checks every input against sector typicals and flags anything unusual.</p>
+    <div class="meta-strip">
+      <span><span class="key">Framework</span>  CAPM cost of equity, after-tax cost of debt</span>
+      <span><span class="key">Sensitivity</span>  Beta x leverage 5x5 grid</span>
+      <span><span class="key">URL</span>  127.0.0.1:1022</span>
+    </div>
+  </section>
+
+  <div class="equation-strip">
+    <span class="lab">The formula</span>
+    <em>WACC</em> = <em>W<sub>e</sub></em> &middot; <span class="em">K<sub>e</sub></span> + <em>W<sub>d</sub></em> &middot; <span class="em">K<sub>d</sub>(1 - t)</span>
+    , where <em>K<sub>e</sub></em> = R<sub>f</sub> + Beta &middot; ERP
+  </div>
+
+  <section class="compose">
+    <div class="compose-head">
+      <span>VALUATION INPUTS</span>
+      <span class="ref">WACC-22 / V1</span>
+    </div>
+    <div class="samples">
+      <span class="label">SAMPLE</span>
+      {% for s in samples %}
+        <button class="chip" type="button" data-sample="{{ s.id }}" title="{{ s.label }}">{{ s.id|upper }}</button>
+      {% endfor %}
+    </div>
+
+    <form id="wacc-form" class="compose-form">
+      <div class="section-grid">
+        <div class="subcat-head">A. ENTITY</div>
+        <div class="field">
+          <label for="f-company">Company name</label>
+          <input id="f-company" name="company_name" type="text" value="Acme plc">
+        </div>
+        <div class="field">
+          <label for="f-ticker">Ticker</label>
+          <input id="f-ticker" name="ticker" type="text" placeholder="optional" style="text-transform:uppercase">
+        </div>
+        <div class="field">
+          <label for="f-sector">Sector</label>
+          <select id="f-sector" name="sector">
+            <option value="technology">Technology</option>
+            <option value="consumer_discretionary">Consumer disc.</option>
+            <option value="consumer_staples">Consumer staples</option>
+            <option value="financials">Financials</option>
+            <option value="industrials" selected>Industrials</option>
+            <option value="energy">Energy</option>
+            <option value="healthcare">Healthcare</option>
+            <option value="materials">Materials</option>
+            <option value="utilities">Utilities</option>
+            <option value="communications">Communications</option>
+            <option value="real_estate">Real estate</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-currency">Base currency</label>
+          <select id="f-currency" name="base_currency">
+            <option selected>GBP</option><option>USD</option><option>EUR</option>
+          </select>
+        </div>
+
+        <div class="subcat-head">B. CAPM COST OF EQUITY</div>
+        <div class="field">
+          <span class="hint">decimal</span>
+          <label for="f-rf">Risk-free rate (R<sub>f</sub>)</label>
+          <input id="f-rf" name="risk_free_rate" type="number" step="any" value="0.045">
+        </div>
+        <div class="field">
+          <label for="f-beta">Beta</label>
+          <input id="f-beta" name="beta" type="number" step="any" value="1.10">
+        </div>
+        <div class="field">
+          <span class="hint">decimal</span>
+          <label for="f-erp">Equity risk premium</label>
+          <input id="f-erp" name="equity_risk_premium" type="number" step="any" value="0.055">
+        </div>
+        <div class="field">
+          <label for="f-beta-src">Beta source</label>
+          <input id="f-beta-src" name="beta_source" type="text" placeholder="yfinance / manual">
+        </div>
+
+        <div class="subcat-head">C. COST OF DEBT</div>
+        <div class="field">
+          <span class="hint">decimal</span>
+          <label for="f-kd">Pre-tax K<sub>d</sub></label>
+          <input id="f-kd" name="pre_tax_cost_of_debt" type="number" step="any" value="0.06">
+        </div>
+        <div class="field">
+          <span class="hint">decimal</span>
+          <label for="f-tax">Tax rate</label>
+          <input id="f-tax" name="tax_rate" type="number" step="any" value="0.25">
+        </div>
+        <div class="field"></div><div class="field"></div>
+
+        <div class="subcat-head">D. CAPITAL STRUCTURE (market values)</div>
+        <div class="field">
+          <label for="f-mve">Equity (E)</label>
+          <input id="f-mve" name="market_value_equity" type="number" step="any" value="1000000000">
+        </div>
+        <div class="field">
+          <label for="f-mvd">Debt (D)</label>
+          <input id="f-mvd" name="market_value_debt" type="number" step="any" value="400000000">
+        </div>
+        <div class="field"></div><div class="field"></div>
+      </div>
+
+      <div class="compose-actions">
+        <button class="btn-go" id="run-btn" type="submit">COMPUTE WACC</button>
+        <label class="toggle"><input type="checkbox" id="f-skip-ai"> Skip AI (deterministic input review)</label>
+        <span class="run-status" id="run-status" hidden></span>
+      </div>
+    </form>
+  </section>
+
+  <div id="result" class="result-region" hidden>
+    <div class="wacc-stamp" id="wacc-stamp"></div>
+    <div class="kpi-row" id="kpi-row"></div>
+
+    <div class="tabbar">
+      <div class="tab active" data-tab="commentary">I. INPUT REVIEW</div>
+      <div class="tab" data-tab="workings">II. WORKINGS</div>
+      <div class="tab" data-tab="sensitivity">III. SENSITIVITY</div>
+      <div class="tab" data-tab="charts">IV. FIGURES</div>
+    </div>
+    <div class="tabpanel" id="tab-commentary"></div>
+    <div class="tabpanel" id="tab-workings" hidden></div>
+    <div class="tabpanel" id="tab-sensitivity" hidden></div>
+    <div class="tabpanel" id="tab-charts" hidden>
+      <div class="charts-grid">
+        <div class="chart-card full">
+          <h3>FIG. I  /  WACC BUILD</h3>
+          <img id="ch-walk" alt="WACC walk">
+        </div>
+        <div class="chart-card">
+          <h3>FIG. II  /  CAPM COST OF EQUITY</h3>
+          <img id="ch-capm" alt="CAPM">
+        </div>
+        <div class="chart-card">
+          <h3>FIG. III  /  SENSITIVITY HEATMAP</h3>
+          <img id="ch-sens" alt="Sensitivity">
+        </div>
+      </div>
+    </div>
+
+    <div class="exports">
+      <button class="dl-btn primary" id="dl-xlsx" type="button">XLSX WORKBOOK</button>
+      <button class="dl-btn" id="dl-steps" type="button">WORKINGS CSV</button>
+      <button class="dl-btn" id="dl-sens" type="button">SENSITIVITY CSV</button>
+      <button class="dl-btn" id="dl-com" type="button">COMMENTARY CSV</button>
+    </div>
+  </div>
+
+  <div class="empty" id="empty">No computation yet. Pick a SAMPLE chip above or fill in the form and press <b>COMPUTE WACC</b>.</div>
+
+  <div class="foot">
+    <span>WACC-22  /  COST OF CAPITAL CALCULATOR  /  127.0.0.1:1022</span>
+    <span>VALUATION ASSUMPTION  /  HUMAN REVIEW REQUIRED</span>
+  </div>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>
